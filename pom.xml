@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.bethune</groupId>
+  <artifactId>datasource-architecture</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+
+  <name>datasource-architecture</name>
+  <description>追源索骥 Flink 源码解析，以及可运行的交互式教学 Demo。</description>
+
+  <modules>
+    <module>flink-interactive-lab</module>
+  </modules>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
+    <flink.version>1.20.6</flink.version>
+    <junit.version>5.11.4</junit.version>
+  </properties>
+</project>
