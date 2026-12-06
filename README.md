@@ -12,3 +12,19 @@ Flink是大数据处理领域最近很火的一个开源的分布式、高性能
 
 //todo 2019.08
 正在准备flink+机器学习的部分东西，没有timeline。
+
+---
+
+# 可运行的交互式 Lab
+
+正文仍然是上面的源码解读。对应的可执行例子在 [`flink-interactive-lab`](flink-interactive-lab)：Flink 1.20 本地 MiniCluster，不依赖外部集群。
+
+```bash
+mvn -B test
+cd flink-interactive-lab
+./run-demo.sh wordcount
+./run-demo.sh watermark
+./run-demo.sh state
+```
+
+约定见 [AGENTS.md](AGENTS.md)。
