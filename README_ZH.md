@@ -18,7 +18,7 @@
 [![Stars](https://img.shields.io/github/stars/bethunebtj/datasource_architecture?style=flat-square)](https://github.com/bethunebtj/datasource_architecture/stargazers)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](./LICENSE)
 
-[🇺🇸 English README](./README.md) · [🚀 打开在线实验室](https://bethunebtj.github.io/datasource_architecture/) · [📖 追源索骥原文](./追源索骥：透过源码看懂Flink核心框架的执行流程.md) · [⚡ 快速开始](#-快速开始) · [🤖 Grok API](#-用-grok-解读执行计划)
+[🇺🇸 English README](./README.md) · [🚀 打开在线实验室](https://bethunebtj.github.io/datasource_architecture/) · [📖 追源索骥原文](./追源索骥：透过源码看懂Flink核心框架的执行流程.md) · [⚡ 快速开始](#quick-start) · [🤖 Grok API](#grok-api-integration)
 
 </div>
 
@@ -50,6 +50,8 @@
 - `flink-interactive-lab/` 是真机运行时。Java 17、Flink 1.20.6 MiniCluster、JUnit 5。同样三个实验，带算子轨迹。
 - 中文长文是阅读路径。工作室和 MiniCluster 用来核对长文里的判断。
 
+<a id="quick-start"></a>
+
 ## 快速开始
 
 **1. 直接打开工作室，不用安装。**
@@ -76,6 +78,8 @@ npm run dev
 ```
 
 Vite 地址是 `http://localhost:5173/datasource_architecture/`。
+
+<a id="grok-api-integration"></a>
 
 ## 用 Grok 解读执行计划
 

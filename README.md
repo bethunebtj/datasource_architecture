@@ -18,7 +18,7 @@
 [![Stars](https://img.shields.io/github/stars/bethunebtj/datasource_architecture?style=flat-square)](https://github.com/bethunebtj/datasource_architecture/stargazers)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](./LICENSE)
 
-[🚀 Launch Interactive Studio](https://bethunebtj.github.io/datasource_architecture/?lang=en) · [📖 Deep-Dive Guide (中文原著)](./追源索骥：透过源码看懂Flink核心框架的执行流程.md) · [⚡ Quick Start](#-quick-start) · [🤖 Grok API Integration](#-ai-powered-plan-analysis-with-grok) · [🇨🇳 简体中文](./README_ZH.md)
+[🚀 Launch Interactive Studio](https://bethunebtj.github.io/datasource_architecture/?lang=en) · [📖 Deep-Dive Guide (中文原著)](./追源索骥：透过源码看懂Flink核心框架的执行流程.md) · [⚡ Quick Start](#quick-start) · [🤖 Grok API Integration](#grok-api-integration) · [🇨🇳 简体中文](./README_ZH.md)
 
 </div>
 
@@ -48,6 +48,8 @@ You get three things that close on each other: a zero-setup browser studio, a re
 - `flink-interactive-lab/` is the real runtime. Java 17, Flink 1.20.6 MiniCluster, JUnit 5. Same three labs, with operator traces.
 - The Chinese source guide is the reading path. The studio and the MiniCluster are how you check what the guide claims.
 
+<a id="quick-start"></a>
+
 ## Quick Start
 
 **1. Open the studio. No install.**
@@ -74,6 +76,8 @@ npm run dev
 ```
 
 Vite serves `http://localhost:5173/datasource_architecture/`.
+
+<a id="grok-api-integration"></a>
 
 ## AI-Powered Plan Analysis with Grok
 
