@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
+  <title id="t">Flink Internals Studio</title>
+  <desc id="d">Interactive Apache Flink execution engine lab and deep-dive source guide.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
+    </pattern>
+    <radialGradient id="glowC" cx="18%" cy="55%" r="26%">
+      <stop offset="0" stop-color="#F43F5E" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowA" cx="34%" cy="38%" r="20%">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1278" height="358" fill="none" stroke="#E2E8F0"/>
+  <rect width="1280" height="360" fill="url(#grid)"/>
+  <rect width="1280" height="360" fill="url(#glowC)"/>
+  <rect width="1280" height="360" fill="url(#glowA)"/>
+  <g transform="translate(56,78)">
+    <path d="M70 92 C140 40, 190 40, 250 92" fill="none" stroke="#0284C7" stroke-width="2" stroke-dasharray="5 6"/>
+    <path d="M250 92 C320 150, 360 150, 430 92" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="70" cy="92" r="28" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+    <circle cx="250" cy="92" r="34" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.4"/>
+    <circle cx="430" cy="92" r="28" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+    <circle cx="70" cy="92" r="8" fill="#0284C7"/>
+    <circle cx="250" cy="92" r="10" fill="#E11D48"/>
+    <circle cx="430" cy="92" r="8" fill="#0284C7"/>
+    <text x="70" y="148" text-anchor="middle" fill="#475569" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">DataStream</text>
+    <text x="250" y="154" text-anchor="middle" fill="#0F172A" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">Graph</text>
+    <text x="430" y="148" text-anchor="middle" fill="#475569" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">Task</text>
+  </g>
+  <g font-family="ui-sans-serif,system-ui,sans-serif">
+    <text x="560" y="118" fill="#E11D48" font-size="15" letter-spacing="2.4">追源索骥 · FLINK</text>
+    <text x="560" y="168" fill="#0F172A" font-size="42" font-weight="700">Flink Internals Studio</text>
+    <text x="560" y="206" fill="#334155" font-size="16">Interactive Apache Flink Execution Engine Lab & Deep-Dive Source Guide</text>
+    <g transform="translate(560,238)">
+      <rect width="188" height="32" rx="16" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="94" y="21" text-anchor="middle" fill="#0F172A" font-size="12">4-Layer Graph Engine</text>
+      <rect x="200" width="196" height="32" rx="16" fill="#FFFFFF" stroke="#F43F5E"/>
+      <text x="298" y="21" text-anchor="middle" fill="#0F172A" font-size="12">Flink 1.20 MiniCluster</text>
+      <rect x="408" width="196" height="32" rx="16" fill="#FFFFFF" stroke="#0284C7"/>
+      <text x="506" y="21" text-anchor="middle" fill="#0F172A" font-size="12">xAI Grok API Powered</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+name: New lab proposal
+description: Propose a new interactive lab or MiniCluster demo.
+title: "lab: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Where it lives
+      options:
+        - web-lab
+        - flink-interactive-lab
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: concept
+    attributes:
+      label: What the lab teaches
+      description: Which Flink concept, and which chapter of the essay it maps to.
+    validations:
+      required: true
+  - type: textarea
+    id: demo
+    attributes:
+      label: Proposed command or hash route
+      placeholder: |
+        ./run-demo.sh backpressure
+        #/lab/backpressure

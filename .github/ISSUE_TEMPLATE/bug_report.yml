@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in the studio, MiniCluster, or docs is wrong.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - web-lab
+        - flink-interactive-lab
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps
+      placeholder: |
+        ./run-demo.sh wordcount
+        open #/lab/graph-evolution
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: JDK / Node version
+      placeholder: "JDK 17 / Node 20"

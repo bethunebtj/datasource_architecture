@@ -9,8 +9,9 @@ export function GrokExplainModal(props: {
 }) {
   const { t, open, payload, onClose } = props
   const [tab, setTab] = useState<'preview' | 'live'>('preview')
+  const [lang, setLang] = useState<'en' | 'zh'>('en')
   const [key, setKey] = useState(() => sessionStorage.getItem('xai-key') ?? '')
-  const [model, setModel] = useState('grok-3-mini')
+  const [model, setModel] = useState('grok-4')
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState('')
   if (!open) return null
@@ -36,6 +37,10 @@ export function GrokExplainModal(props: {
           <div className="space-y-2">
             <p className="text-xs text-gray-400">{t.keyHint}</p>
             <input value={key} onChange={(e) => { setKey(e.target.value); sessionStorage.setItem('xai-key', e.target.value) }} placeholder="XAI_API_KEY" className="w-full bg-ink border border-line rounded px-2 py-1 text-sm" />
+            <div className="flex gap-2">
+              <button type="button" onClick={() => setLang('en')} className={`text-xs px-2 py-1 rounded border ${lang === 'en' ? 'border-cyan text-cyan' : 'border-line'}`}>en</button>
+              <button type="button" onClick={() => setLang('zh')} className={`text-xs px-2 py-1 rounded border ${lang === 'zh' ? 'border-coral text-coral' : 'border-line'}`}>zh</button>
+            </div>
             <input value={model} onChange={(e) => setModel(e.target.value)} className="w-full bg-ink border border-line rounded px-2 py-1 text-sm" />
             <button
               className="text-xs px-3 py-1.5 rounded bg-coral text-white"
@@ -43,10 +48,11 @@ export function GrokExplainModal(props: {
                 setError('')
                 setAnswer('')
                 try {
+                  const prompt = `Analyze this Flink ExecutionPlan JSON. Reply in ${lang === 'zh' ? 'Chinese' : 'English'}. Three sections: (1) operator chaining (2) FORWARD vs HASH shuffle (3) Flink source entry points.\n${payload}`
                   const res = await fetch('https://api.x.ai/v1/chat/completions', {
                     method: 'POST',
                     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ model, messages: [{ role: 'user', content: payload }] }),
+                    body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }),
                   })
                   if (!res.ok) throw new Error(await res.text())
                   const json = await res.json() as { choices?: { message?: { content?: string } }[] }

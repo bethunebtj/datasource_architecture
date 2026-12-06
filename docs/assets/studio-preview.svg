@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="t">
+  <title id="t">Flink Internals Studio preview</title>
+  <rect width="1440" height="900" fill="#0B1120"/>
+  <rect x="0" y="0" width="1440" height="56" fill="#111827"/>
+  <g font-family="ui-sans-serif,system-ui,sans-serif">
+    <circle cx="28" cy="28" r="8" fill="#F43F5E"/>
+    <text x="46" y="33" fill="#F8FAFC" font-size="15" font-weight="700">Flink Internals Studio</text>
+    <rect x="280" y="16" width="150" height="24" rx="6" fill="#0B1120" stroke="#38BDF8"/>
+    <text x="355" y="32" text-anchor="middle" fill="#38BDF8" font-size="11">Graph evolution</text>
+    <rect x="440" y="16" width="120" height="24" rx="6" fill="#0B1120" stroke="#1E293B"/>
+    <text x="500" y="32" text-anchor="middle" fill="#94A3B8" font-size="11">Watermark</text>
+    <rect x="570" y="16" width="140" height="24" rx="6" fill="#0B1120" stroke="#1E293B"/>
+    <text x="640" y="32" text-anchor="middle" fill="#94A3B8" font-size="11">State checkpoint</text>
+    <rect x="1240" y="16" width="160" height="24" rx="6" fill="#F43F5E"/>
+    <text x="1320" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11">Explain with Grok</text>
+  </g>
+  <rect x="0" y="56" width="240" height="844" fill="#0F172A"/>
+  <g font-family="ui-sans-serif,system-ui,sans-serif" fill="#CBD5E1" font-size="13">
+    <text x="20" y="92" fill="#38BDF8" font-size="11" letter-spacing="1.2">CHAPTERS</text>
+    <rect x="12" y="108" width="216" height="36" rx="8" fill="#1E293B"/>
+    <text x="24" y="131" fill="#F8FAFC">1. WordCount</text>
+    <text x="24" y="176">2. Four-layer graphs</text>
+    <text x="24" y="212">4.1 Time model</text>
+    <text x="24" y="248">5.2 Checkpoint</text>
+    <text x="24" y="284">5.3 StateBackend</text>
+    <text x="24" y="320">7.1 EventTime</text>
+  </g>
+  <rect x="240" y="56" width="820" height="844" fill="#0B1120"/>
+  <g font-family="ui-sans-serif,system-ui,sans-serif">
+    <text x="268" y="100" fill="#94A3B8" font-size="12">2.1 Four-layer execution</text>
+    <rect x="300" y="180" width="140" height="64" rx="10" fill="#0F172A" stroke="#38BDF8"/>
+    <text x="370" y="216" text-anchor="middle" fill="#E2E8F0" font-size="13">StreamGraph</text>
+    <rect x="500" y="180" width="140" height="64" rx="10" fill="#0F172A" stroke="#F43F5E"/>
+    <text x="570" y="216" text-anchor="middle" fill="#E2E8F0" font-size="13">JobGraph</text>
+    <rect x="700" y="180" width="160" height="64" rx="10" fill="#0F172A" stroke="#38BDF8"/>
+    <text x="780" y="216" text-anchor="middle" fill="#E2E8F0" font-size="13">ExecutionGraph</text>
+    <rect x="920" y="180" width="100" height="64" rx="10" fill="#0F172A" stroke="#A78BFA"/>
+    <text x="970" y="216" text-anchor="middle" fill="#E2E8F0" font-size="13">Tasks</text>
+    <path d="M440 212 H500" stroke="#38BDF8" stroke-width="2"/>
+    <path d="M640 212 H700" stroke="#F43F5E" stroke-width="2"/>
+    <path d="M860 212 H920" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="460" cy="212" r="4" fill="#F43F5E"/>
+    <circle cx="670" cy="212" r="4" fill="#38BDF8"/>
+    <circle cx="890" cy="212" r="4" fill="#F43F5E"/>
+    <text x="300" y="300" fill="#64748B" font-size="12">chaining on · parallelism 2 · HASH after keyBy · FORWARD elsewhere</text>
+  </g>
+  <rect x="1060" y="56" width="380" height="844" fill="#0F172A"/>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">
+    <text x="1080" y="92" fill="#38BDF8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" letter-spacing="1.2">SOURCE</text>
+    <text x="1080" y="124" fill="#94A3B8">StreamGraphGenerator.java</text>
+    <text x="1080" y="152" fill="#E2E8F0">generate()</text>
+    <text x="1080" y="176" fill="#CBD5E1">transform(sink)</text>
+    <text x="1080" y="200" fill="#CBD5E1">addOperator / addEdge</text>
+    <text x="1080" y="248" fill="#38BDF8" font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" letter-spacing="1.2">KERNEL LOG</text>
+    <text x="1080" y="276" fill="#22C55E">vertices=3</text>
+    <text x="1080" y="300" fill="#E2E8F0">FORWARD source→flatMap</text>
+    <text x="1080" y="324" fill="#F43F5E">HASH flatMap→sum</text>
+    <text x="1080" y="348" fill="#E2E8F0">TaskExecutor slot 0</text>
+  </g>
+</svg>

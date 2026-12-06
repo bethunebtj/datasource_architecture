@@ -27,10 +27,17 @@ public final class WordCountPlanDemo {
 
     public static void main(String[] args) throws Exception {
         boolean explain = false;
+        boolean dryRun = false;
+        String lang = "en";
         List<String> lines = new ArrayList<>();
         for (String arg : args) {
             if ("--explain".equals(arg)) explain = true;
-            else lines.add(arg);
+            else if ("--explain-dry-run".equals(arg)) {
+                explain = true;
+                dryRun = true;
+            } else if (arg.startsWith("--explain-lang=")) {
+                lang = arg.substring("--explain-lang=".length());
+            } else lines.add(arg);
         }
         if (lines.isEmpty()) lines = List.of("hello flink", "hello world");
         Result result = run(lines);
@@ -44,33 +51,7 @@ public final class WordCountPlanDemo {
         }
         System.out.println("=== 计数结果 ===");
         result.totals().forEach((word, count) -> System.out.println(word + "\t" + count));
-        if (explain) explainWithGrok(result);
-    }
-
-    private static void explainWithGrok(Result result) {
-        String key = System.getenv("XAI_API_KEY");
-        if (key == null || key.isBlank()) {
-            System.out.println("\n=== Grok explain ===");
-            System.out.println("Set XAI_API_KEY to call https://api.x.ai/v1/chat/completions.");
-            System.out.println("Local preview: operator chaining reduces JobVertices; parallelism controls ExecutionGraph subtasks.");
-            return;
-        }
-        try {
-            String body = "{\"model\":\"grok-3-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Explain this Flink WordCount ExecutionPlan in 8 bullets, focusing on StreamGraph to JobGraph chaining and parallelism. Plan: " + result.planJson().replace("\"", "\\\"") + "\"}]}";
-            var client = java.net.http.HttpClient.newHttpClient();
-            var req = java.net.http.HttpRequest.newBuilder()
-                    .uri(java.net.URI.create("https://api.x.ai/v1/chat/completions"))
-                    .header("Authorization", "Bearer " + key)
-                    .header("Content-Type", "application/json")
-                    .POST(java.net.http.HttpRequest.BodyPublishers.ofString(body))
-                    .build();
-            var resp = client.send(req, java.net.http.HttpResponse.BodyHandlers.ofString());
-            System.out.println("\n=== Grok explain ===");
-            System.out.println(resp.body());
-        } catch (Exception e) {
-            System.out.println("Grok call failed: " + e.getMessage());
-            System.out.println("Equivalent: curl https://api.x.ai/v1/chat/completions -H \"Authorization: Bearer $XAI_API_KEY\" ...");
-        }
+        if (explain) System.out.println(GrokPlanExplainer.explain(result.planJson(), GrokPlanExplainer.Config.fromEnv(lang, dryRun)));
     }
 
     public static Result run(List<String> lines) throws Exception {

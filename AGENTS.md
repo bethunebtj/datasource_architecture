@@ -1,55 +1,62 @@
-# AGENTS.md — 给 AI 编程代理的项目规范
+# AGENTS.md
 
-本仓库是《追源索骥：透过源码看懂 Flink 核心框架的执行流程》的文档 + 可交互实验室。
+给改这个仓库的 AI 编程代理。按这个文件做，不要另起一套结构。
 
-## 双模块结构
+## 仓库是什么
 
-| 路径 | 内容 | 构建/运行 |
+2019 年的 Flink 源码长文，2026 年补了两套可运行的对照：
+
+- `web-lab/`：浏览器里的交互实验室，部署到 GitHub Pages。
+- `flink-interactive-lab/`：Flink 1.20.6 本地 MiniCluster，Java 17。
+
+中文长文 `追源索骥：透过源码看懂Flink核心框架的执行流程.md` 是阅读主线。不要删它的源码分析。
+
+## 双语主页
+
+- 默认英文主页是 `README.md`。
+- 完整中文主页是 `README_ZH.md`。两者区块对齐，不要只写一份简写。
+- 不要再加 `README_EN.md`。
+- 视觉资产只放 `docs/assets/`，用仓库内 SVG，不用外链图床。
+
+## 不要做的事
+
+- 不要引入 Flink 之外的新运行时依赖。Grok 调用只用 JDK `HttpClient`。
+- 不要改 `flink-interactive-lab` 的 Maven 坐标和 Java 17。
+- 不要把 Demo 指到外部集群。入口是 `LabEnvironment.create()`。
+- 不要编造不存在的路径、命令或徽章 URL。
+
+## 本地 Lab
+
+| 命令 | 类 | 对应正文 |
 |---|---|---|
-| `web-lab/` | Vite + React + TS + Tailwind 的 GitHub Pages 在线实验室。Hash 路由，三栏工作台，三个真实状态机引擎 | `cd web-lab && npm ci && npm run dev` / `npm run build` |
-| `flink-interactive-lab/` | Flink 1.20.6 + Java 17 MiniCluster 真机验证。三个 Demo 与 Web 实验一一对应 | `cd flink-interactive-lab && ./run-demo.sh wordcount [--explain]` |
-| `追源索骥：透过源码看懂Flink核心框架的执行流程.md` | 原文。只在对应章节插入交互卡片，不删减技术内容 | — |
-| `.github/workflows/` | `ci.yml`（web build + java test）、`deploy-pages.yml` | — |
+| `./run-demo.sh wordcount` | `WordCountPlanDemo` | 第 1–2 章，StreamGraph / JobGraph |
+| `./run-demo.sh watermark` | `WatermarkDemo` | 第 7.1 节，EventTime |
+| `./run-demo.sh state` | `StateDemo` | 第 5.3 节，Keyed State |
 
-## 本地命令
+`wordcount` 额外支持 `--explain`、`--explain-dry-run`、`--explain-lang=en|zh`。
 
-```bash
-# 在线实验室
-cd web-lab
-npm install
-npm run dev          # http://localhost:5173/datasource_architecture/
-npm run build        # 产出 dist/，资源以 /datasource_architecture/ 开头
+## Grok
 
-# Java MiniCluster
-cd flink-interactive-lab
-./run-demo.sh wordcount
-./run-demo.sh watermark
-./run-demo.sh state
-./run-demo.sh wordcount --explain   # 需要环境变量 XAI_API_KEY
+类：`org.bethune.flink.lab.GrokPlanExplainer`。
 
-# 测试
-mvn -B -ntp -pl flink-interactive-lab test
-```
+- `XAI_API_KEY`：没有就打印提示并回退离线解析，禁止抛异常退出。
+- `XAI_BASE_URL`：可选，默认 `https://api.x.ai/v1`。
+- `XAI_MODEL`：可选，默认 `grok-4`。文档里注明可换 `grok-4.7` / `grok-3-mini`。
 
-要求 JDK 17。Web 要求 Node 20。
+## Web Lab
 
-## 新增实验规范
+Hash 路由（真实存在）：
 
-1. 在 `web-lab/src/engine/` 增加纯 TS 状态机，禁止静态假图。
-2. 在 `web-lab/src/components/` 增加对应 Lab 组件，接入三栏布局与 SVG 画布。
-3. 在 `data/chapters.ts` 增加真实原文标题与 GitHub 锚点（必须从 Markdown 标题计算，禁止臆造）。
-4. 在 `i18n/translations.ts` 同步中英文字典。
-5. 在 Java 模块增加对应 Demo + JUnit 5 测试，并在 `run-demo.sh` 注册子命令。
-6. 在原文对应章节下方插入 Markdown 交互卡片，链接到 `#/lab/<id>`。
-7. 更新 README.md / README_EN.md 的对照表。
+- `#/lab/graph-evolution`
+- `#/lab/watermark`
+- `#/lab/state-checkpoint`
 
-## 锚点规则
+在线地址：`https://bethunebtj.github.io/datasource_architecture/`
+英文：`?lang=en`
 
-GitHub 锚点由标题生成：小写 ASCII、去标点、空格转 `-`，中文保留。链接格式：
+## 改完要做的事
 
-`https://github.com/bethunebtj/datasource_architecture/blob/master/%E8%BF%BD%E6%BA%90%E7%B4%A2%E9%AA%A5%EF%BC%9A%E9%80%8F%E8%BF%87%E6%BA%90%E7%A0%81%E7%9C%8B%E6%87%82Flink%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md#<锚点>`
-
-## Grok 解释
-
-- Web：`GrokExplainModal` 提供零 Key 预览 + 用户自备 `XAI_API_KEY` 的 live 调用（sessionStorage，不上传）。
-- Java：`WordCountPlanDemo --explain` 在设置了 `XAI_API_KEY` 时调用 `https://api.x.ai/v1/chat/completions`。
+1. `cd web-lab && npx tsc --noEmit && npm run build`
+2. `mvn -B -pl flink-interactive-lab test`
+3. 新实验同步 `web-lab/src/data/chapters.ts` 和 `run-demo.sh`
+4. 主页改动同时改 `README.md` 和 `README_ZH.md`

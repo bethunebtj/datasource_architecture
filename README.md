@@ -1,58 +1,146 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/hero-banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/hero-banner-light.svg">
+  <img alt="Flink Internals Studio Banner" src="./docs/assets/hero-banner-dark.svg" width="100%">
+</picture>
+
+# Flink Internals Studio
+
+**Interactive Apache Flink execution engine lab and deep-dive source guide.**
+
+[![Live Studio](https://img.shields.io/badge/Live%20Studio-Open-22C55E?style=for-the-badge)](https://bethunebtj.github.io/datasource_architecture/?lang=en)
 [![CI](https://github.com/bethunebtj/datasource_architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/bethunebtj/datasource_architecture/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/badge/GitHub%20Pages-Launch%20Interactive%20Flink%20Lab-F43F5E)](https://bethunebtj.github.io/datasource_architecture/)
-[![EN](https://img.shields.io/badge/README-English-38BDF8)](README_EN.md)
+[![Deploy Pages](https://github.com/bethunebtj/datasource_architecture/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/bethunebtj/datasource_architecture/actions/workflows/deploy-pages.yml)
+[![Apache Flink 1.20](https://img.shields.io/badge/Apache%20Flink-1.20.6-E6526F?style=flat-square)](https://nightlies.apache.org/flink/flink-docs-release-1.20/)
+[![xAI Grok API](https://img.shields.io/badge/xAI-Grok%20API-38BDF8?style=flat-square)](https://docs.x.ai/)
+[![Stars](https://img.shields.io/github/stars/bethunebtj/datasource_architecture?style=flat-square)](https://github.com/bethunebtj/datasource_architecture/stargazers)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](./LICENSE)
 
-# 追源索骥 · Flink Internals Studio
+[🚀 Launch Interactive Studio](https://bethunebtj.github.io/datasource_architecture/?lang=en) · [📖 Deep-Dive Guide (中文原著)](./追源索骥：透过源码看懂Flink核心框架的执行流程.md) · [⚡ Quick Start](#-quick-start) · [🤖 Grok API Integration](#-ai-powered-plan-analysis-with-grok) · [🇨🇳 简体中文](./README_ZH.md)
 
-> 一个沉睡 7 年的 333-Star Flink 源码教程，被 Grok Build 复活为「可在线拖动的四层执行图 + Watermark 窗口 + KeyedState Checkpoint」交互实验室。
+</div>
 
-**[立即打开在线交互实验室（GitHub Pages）](https://bethunebtj.github.io/datasource_architecture/)**
+## Why this project
 
-无需安装任何环境，浏览器里直接：
+This started in 2019 as a source-level walkthrough of Apache Flink and grew to **333+ stars / 126+ forks**. In 2026 it was rebuilt with **Grok Build** into a teaching system, not a static essay.
 
-- 拖动并行度，看 ExecutionGraph 的 SubTask 与 HASH/FORWARD 连线实时变化
-- 开关 Operator Chaining，观察 JobVertex 合并与网络 Shuffle 开销
-- 注入乱序事件，看 Watermark 推进、窗口 FIRED、迟到数据进入 SideOutput
-- 按 Key 哈希路由到 SubTask，发射 Checkpoint Barrier，再模拟故障从快照恢复
+You get three things that close on each other: a zero-setup browser studio, a real Flink 1.20 MiniCluster you can run locally, and an xAI Grok diagnosis of the actual `getExecutionPlan()` JSON that MiniCluster prints.
 
-## 原文与实验对照
+## Interactive Studio preview
 
-| 原文章节 | 在线实验 | 本地 MiniCluster 命令 |
-|---|---|---|
-| [1. WordCount 与客户端构建](https://github.com/bethunebtj/datasource_architecture/blob/master/%E8%BF%BD%E6%BA%90%E7%B4%A2%E9%AA%A5%EF%BC%9A%E9%80%8F%E8%BF%87%E6%BA%90%E7%A0%81%E7%9C%8B%E6%87%82Flink%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md#1从-helloworld-wordcount开始) | [#/lab/graph-evolution](https://bethunebtj.github.io/datasource_architecture/#/lab/graph-evolution) | `./run-demo.sh wordcount` |
-| [2. 四层执行图与算子链](https://github.com/bethunebtj/datasource_architecture/blob/master/%E8%BF%BD%E6%BA%90%E7%B4%A2%E9%AA%A5%EF%BC%9A%E9%80%8F%E8%BF%87%E6%BA%90%E7%A0%81%E7%9C%8B%E6%87%82Flink%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md#2理解flink的图结构) | [#/lab/graph-evolution](https://bethunebtj.github.io/datasource_architecture/#/lab/graph-evolution) | `./run-demo.sh wordcount --explain` |
-| [4.1 / 7.1 时间语义与 Watermark](https://github.com/bethunebtj/datasource_architecture/blob/master/%E8%BF%BD%E6%BA%90%E7%B4%A2%E9%AA%A5%EF%BC%9A%E9%80%8F%E8%BF%87%E6%BA%90%E7%A0%81%E7%9C%8B%E6%87%82Flink%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md#41-数据源的逻辑streamsource与时间模型) | [#/lab/watermark](https://bethunebtj.github.io/datasource_architecture/#/lab/watermark) | `./run-demo.sh watermark` |
-| [5.2 / 5.3 Checkpoint 与 State](https://github.com/bethunebtj/datasource_architecture/blob/master/%E8%BF%BD%E6%BA%90%E7%B4%A2%E9%AA%A5%EF%BC%9A%E9%80%8F%E8%BF%87%E6%BA%90%E7%A0%81%E7%9C%8B%E6%87%82Flink%E6%A0%B8%E5%BF%83%E6%A1%86%E6%9E%B6%E7%9A%84%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B.md#52-checkpoint的生命周期) | [#/lab/state-checkpoint](https://bethunebtj.github.io/datasource_architecture/#/lab/state-checkpoint) | `./run-demo.sh state` |
+<a href="https://bethunebtj.github.io/datasource_architecture/?lang=en">
+  <img alt="Flink Internals Studio preview" src="./docs/assets/studio-preview.svg" width="100%">
+</a>
 
-## 本地运行
+| Interactive Lab (Zero Setup) | Flink Internals Covered | Local MiniCluster Command |
+| :--- | :--- | :--- |
+| **[Lab 1: 4-Layer Graph Evolution](https://bethunebtj.github.io/datasource_architecture/?lang=en#/lab/graph-evolution)** | `StreamGraph` → `JobGraph` (chaining) → `ExecutionGraph` → Tasks | `./run-demo.sh wordcount` |
+| **[Lab 2: Watermark & Window Lab](https://bethunebtj.github.io/datasource_architecture/?lang=en#/lab/watermark)** | EventTime, `BoundedOutOfOrderness`, late data SideOutput | `./run-demo.sh watermark` |
+| **[Lab 3: State & Checkpoint Lab](https://bethunebtj.github.io/datasource_architecture/?lang=en#/lab/state-checkpoint)** | `KeyBy` hash partitioning, `KeyedState`, checkpoint barriers & recovery | `./run-demo.sh state` |
+
+## Architecture
+
+<img alt="Dual-engine architecture" src="./docs/assets/architecture-overview.svg" width="100%">
+
+- `web-lab/` is the browser studio. Three hash-routed labs, a chapter sidebar, and a source inspector. Deployed to GitHub Pages.
+- `flink-interactive-lab/` is the real runtime. Java 17, Flink 1.20.6 MiniCluster, JUnit 5. Same three labs, with operator traces.
+- The Chinese source guide is the reading path. The studio and the MiniCluster are how you check what the guide claims.
+
+## Quick Start
+
+**1. Open the studio. No install.**
+
+[https://bethunebtj.github.io/datasource_architecture/?lang=en](https://bethunebtj.github.io/datasource_architecture/?lang=en)
+
+**2. Run a real Flink 1.20 MiniCluster.**
 
 ```bash
-# 在线实验室（开发）
-cd web-lab
-npm install
-npm run dev
-
-# 真实 MiniCluster（JDK 17）
 cd flink-interactive-lab
 ./run-demo.sh wordcount
 ./run-demo.sh watermark
 ./run-demo.sh state
-# 需要 XAI_API_KEY 时：
-export XAI_API_KEY=your-key
-./run-demo.sh wordcount --explain
 ```
 
-## 本项目如何被复活
+Requires JDK 17. Maven is invoked by the script.
 
-2019 年这篇教程以 WordCount 为引，从 `StreamExecutionEnvironment` 一路跟到 StreamGraph / JobGraph / ExecutionGraph / StreamTask / Checkpoint。仓库长期只有 Markdown。
+**3. Run the web studio locally.**
 
-2026 年通过 Grok Build 完成工程化：
+```bash
+cd web-lab
+npm install
+npm run dev
+```
 
-- 增加 `web-lab/`：三个由纯 TypeScript 状态机驱动的交互实验，Hash 路由深链，中英双语，右侧源码与原文锚点联动。
-- 增加 `flink-interactive-lab/`：Flink 1.20 MiniCluster 真机验证，JUnit 5 全绿。
-- GitHub Actions 自动构建 Pages 与运行测试。
-- Grok API 解释：Web 端零 Key 预览 + 用户自备 Key 的 live 调用；Java 端 `--explain` 同样支持。
+Vite serves `http://localhost:5173/datasource_architecture/`.
 
-完整约定见 [AGENTS.md](AGENTS.md)。
+## AI-Powered Plan Analysis with Grok
 
-原文仍是核心，只在对应章节插入了「交互体验本章节」卡片，技术内容一字未删。
+`GrokPlanExplainer` calls the OpenAI-compatible `https://api.x.ai/v1/chat/completions` endpoint with JDK `HttpClient`. Default model is `grok-4`. Switch with `XAI_MODEL` (`grok-4.7`, `grok-3-mini`, or any compatible model).
+
+```bash
+export XAI_API_KEY="xai-your-key"
+cd flink-interactive-lab && ./run-demo.sh wordcount --explain
+```
+
+No key? `--explain-dry-run` prints the request summary and a local chaining / shuffle reading. It does not crash.
+
+<details>
+<summary>🔍 Click to inspect sample Grok terminal analysis output</summary>
+
+```text
+╭─ Grok ExecutionPlan Analysis · grok-4 ─╮
+1. Operator chaining
+   collection-source and tokenizer-flatMap share a FORWARD edge at parallelism 1,
+   so StreamingJobGraphGenerator can chain them into one JobVertex.
+   wordcount-sum sits behind keyBy, which is a chain break.
+
+2. Partitioning and shuffle
+   Edges before keyBy are FORWARD: no network shuffle.
+   The edge into wordcount-sum is HASH. That is the only full shuffle in this job.
+   Raising parallelism turns that HASH edge into a key-group mesh.
+
+3. Source entry points
+   StreamExecutionEnvironment.getExecutionPlan()
+     → StreamGraph.getStreamingPlanAsJSON()
+     → StreamingJobGraphGenerator.createJobGraph()
+     → DefaultScheduler on the ExecutionGraph
+╰──────────────────────────────────────────╯
+```
+
+</details>
+
+## Flink 1.7 vs modern Flink 1.20 / 2.0
+
+| Topic | Around the 2019 essay | Flink 1.20 / 2.0 |
+| :--- | :--- | :--- |
+| API | DataSet and DataStream, two batch paths | DataSet removed in 2.0. Batch and stream share DataStream / Table |
+| Sources & sinks | `SourceFunction` / `StreamSink` | FLIP-27 Source V2, FLIP-143 Sink V2 |
+| Checkpoint | Aligned barriers, `BarrierBuffer` | Unaligned checkpoints (FLIP-76), `CheckpointBarrierHandler` |
+| State | Memory / Fs / RocksDB | Changelog state backend, disaggregated ForSt |
+| Scheduling | `ExecutionGraph.scheduleForExecution()` | `DefaultScheduler`, then Adaptive Scheduler (FLIP-160) |
+
+## Repository layout
+
+```text
+.
+├── README.md                         English home
+├── README_ZH.md                      Chinese home
+├── 追源索骥：透过源码看懂Flink核心框架的执行流程.md
+├── docs/assets/                      Hero, architecture, studio preview
+├── web-lab/                          React studio, hash routes, GitHub Pages
+├── flink-interactive-lab/            Flink 1.20 MiniCluster demos + Grok CLI
+├── AGENTS.md                         Conventions for AI coding agents
+└── .github/workflows/                ci.yml, deploy-pages.yml
+```
+
+## AI-assisted maintenance
+
+This repo follows [`AGENTS.md`](./AGENTS.md) so agents such as **Grok Build** can add a lab without guessing paths. New interactive experiments are welcome: a backpressure lab, a SQL planner lab, a credit-based flow-control lab. Put the browser piece in `web-lab/` and the MiniCluster piece in `flink-interactive-lab/`, and keep the three commands in `run-demo.sh` working.
+
+## Contributing, changelog, license
+
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — how to add a web lab or a MiniCluster demo
+- [CHANGELOG.md](./CHANGELOG.md) — 1.0.0 (2019) and 2.0.0 (2026)
+- [LICENSE](./LICENSE) — GNU AGPL-3.0
